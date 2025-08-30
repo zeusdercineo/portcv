@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dercineo Anselmo — Portfolio</title>
+  <meta name="description" content="Portfolio of Dercineo Anselmo — Social Media Manager & Graphic Designer" />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent:#3b82f6; --glass: rgba(255,255,255,0.05);
+      --radius:14px; --maxw:1100px;
+      --sans: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;margin:0;font-family:var(--sans);color:#e6eef8;-webkit-font-smoothing:antialiased;scroll-behavior:smooth;
+
+      /* 🎨 Fundo com imagem criativa + overlay escuro */
+      background: linear-gradient(180deg,rgba(7,20,40,0.88),rgba(7,26,43,0.94)),
+                  url('https://images.unsplash.com/photo-1505682634904-d7c8d95cdc50?w=1600&q=80&auto=format&fit=crop') no-repeat center center fixed;
+      background-size: cover;
+    }
+    a{color:var(--accent);text-decoration:none;transition:0.3s}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--maxw);margin:90px auto 40px;padding:28px}
+
+    /* ---------- Header ---------- */
+    header{
+      position:fixed;top:0;left:0;right:0;
+      background:rgba(15,23,36,0.85);
+      backdrop-filter:blur(10px);
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 28px;z-index:50;border-bottom:1px solid rgba(255,255,255,0.05)
+    }
+    .brand{display:flex;gap:14px;align-items:center}
+    .avatar{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,#1e293b,#0ea5b2);display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff}
+    .brand h1{font-size:18px;margin:0}
+    .brand p{margin:0;font-size:13px;color:var(--muted)}
+    nav{display:flex;gap:12px}
+    .btn{background:var(--glass);padding:10px 16px;border-radius:10px;font-weight:600;border:1px solid rgba(255,255,255,0.05);transition:0.3s}
+    .btn:hover{background:var(--accent);color:#fff;transform:translateY(-2px)}
+
+    /* ---------- Hero ---------- */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:22px;animation:fadeUp 1s ease}
+    .card{background:rgba(11,18,32,0.85);padding:22px;border-radius:var(--radius);box-shadow:0 6px 26px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.05);transition:0.3s}
+    .card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(0,0,0,0.6)}
+    .intro h2{margin:0 0 8px 0;font-size:26px}
+    .intro p{margin:0;color:var(--muted);line-height:1.6}
+    .cta{display:flex;gap:12px;margin-top:18px}
+
+    /* ---------- Skills ---------- */
+    .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .chip{background:rgba(255,255,255,0.05);padding:8px 12px;border-radius:999px;font-size:13px;border:1px solid rgba(255,255,255,0.08);transition:0.3s}
+    .chip:hover{background:var(--accent);color:#fff}
+
+    /* ---------- Projects ---------- */
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .project{border-radius:12px;overflow:hidden;background:#071425;cursor:pointer;transition:0.4s}
+    .project img{transition:0.4s}
+    .project:hover img{transform:scale(1.08)}
+    .project .meta{padding:14px}
+    .project h4{margin:0 0 8px 0;font-size:16px}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+
+    /* ---------- About & Contact ---------- */
+    .about{display:flex;gap:18px;margin-top:18px}
+    .about .left{flex:1}
+    .about .right{width:320px}
+    .contact form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.08);padding:10px;border-radius:8px;color:inherit;transition:0.3s}
+    input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px rgba(59,130,246,0.3)}
+
+    /* ---------- Footer ---------- */
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:980px){.hero{grid-template-columns:1fr}.projects-grid{grid-template-columns:repeat(2,1fr)}.about{flex-direction:column}.avatar{width:46px;height:46px}}
+    @media (max-width:560px){.projects-grid{grid-template-columns:1fr}}
+
+    /* ---------- Modal ---------- */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.75);z-index:60;padding:20px;animation:fadeIn 0.4s ease}
+    .modal.open{display:flex}
+    .modal .modal-card{max-width:900px;width:100%;background:#041024;padding:20px;border-radius:12px;animation:fadeUp 0.4s ease}
+
+    /* ---------- Animations ---------- */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+    .muted{color:var(--muted)}
+    .row{display:flex;gap:12px;align-items:center}
+    .download{display:inline-flex;align-items:center;gap:8px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="avatar">DA</div>
+      <div>
+        <h1>Dercineo Anselmo</h1>
+        <p class="muted">Social Media Manager & Graphic Designer</p>
+      </div>
+    </div>
+
+    <nav>
+      <a class="btn" href="#projects">Projects</a>
+      <a class="btn" href="#about">About</a>
+      <a class="btn" href="#contact">Contact</a>
+      <a class="btn download" id="downloadCv" href="#">Download CV</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="card intro">
+        <h2>Hello — I’m Dercineo</h2>
+        <p>I create digital content and social media strategies that help brands grow. I mix technical knowledge from my IT background with creative design skills to deliver professional and measurable results on Facebook, Instagram and TikTok.</p>
+
+        <div class="skills">
+          <span class="chip">Social Media Strategy</span>
+          <span class="chip">Content Creation</span>
+          <span class="chip">Graphic Design</span>
+          <span class="chip">Canva • Photoshop • Illustrator</span>
+          <span class="chip">TikTok & Reels</span>
+          <span class="chip">English (Good)</span>
+        </div>
+
+        <div class="cta">
+          <a class="btn" href="#contact">Hire me</a>
+          <a class="btn" href="#projects">See work</a>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3>Quick facts</h3>
+        <p class="muted">Location</p><p>Maputo, Mozambique</p>
+        <p class="muted">Availability</p><p>Freelance / Full-time</p>
+        <p class="muted">Email</p><p>dercineodossantos@gmail.com</p>
+      </aside>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h3 style="margin-top:24px">Selected Projects</h3>
+      <p class="muted">A small sample of campaigns, visuals and pages I built. Click to view details.</p>
+
+      <div class="projects-grid">
+        <article class="project card" data-project='{"title":"Café Nómada — Social Campaign","desc":"Created a 2-week campaign of posts & reels to boost weekend orders.","img":"https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=1000&q=80"}'>
+          <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=800&q=60" alt="Cafe campaign">
+          <div class="meta">
+            <h4>Café Nómada — Social Campaign</h4>
+            <p class="muted">Campaign • Instagram • Facebook • TikTok</p>
+          </div>
+        </article>
+
+        <article class="project card" data-project='{"title":"Tech Meetup — Event Promo","desc":"Designed posters, banners and managed event page leading to +40% attendance.","img":"https://images.unsplash.com/photo-1532619187604-5a8b1b8b22b7?w=1000&q=80"}'>
+          <img src="https://images.unsplash.com/photo-1532619187604-5a8b1b8b22b7?w=800&q=60" alt="Tech event">
+          <div class="meta">
+            <h4>Tech Meetup — Event Promo</h4>
+            <p class="muted">Branding • Posters • IG Ads</p>
+          </div>
+        </article>
+
+        <article class="project card" data-project='{"title":"Store Launch — Visual Identity","desc":"Logo and first-week social assets for new store launch.","img":"https://images.unsplash.com/photo-1520975912300-8b2b6e4f1d55?w=1000&q=80"}'>
+          <img src="https://images.unsplash.com/photo-1520975912300-8b2b6e4f1d55?w=800&q=60" alt="Store launch">
+          <div class="meta">
+            <h4>Store Launch — Visual Identity</h4>
+            <p class="muted">Logo • Visuals • Launch Content</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about">
+      <div class="left card">
+        <h3>About me</h3>
+        <p class="muted">I’m currently studying Computer Engineering & Telecommunications at Universidade Politécnica. I combine technical skills in networks and databases with a creative practice in visual design and social media management. I enjoy building campaigns that are aesthetic, measurable and aligned with business goals.</p>
+
+        <h4>Experience highlights</h4>
+        <ul>
+          <li>Managed social media pages for small businesses in Maputo</li>
+          <li>Created visual assets using Canva, Photoshop and Illustrator</li>
+          <li>Designed and executed event promotion campaigns for university projects</li>
+        </ul>
+
+        <h4>Education & Certifications</h4>
+        <p class="muted">Universidade Politécnica — B.Sc. Computer Engineering & Telecommunications (2021–2025, in progress)</p>
+        <p class="muted">Cisco: Network Defense • Introduction to Cybersecurity • Endpoint Security • Data Science</p>
+      </div>
+
+      <aside class="right card" id="contact">
+        <h3>Contact</h3>
+        <p class="muted">Want to work together or have questions?</p>
+        <form id="contactForm" onsubmit="return false">
+          <input type="text" id="name" placeholder="Your name" required>
+          <input type="email" id="email" placeholder="Your email" required>
+          <textarea id="message" rows="4" placeholder="Short message" required></textarea>
+          <button class="btn" type="submit" id="sendBtn">Send message</button>
+        </form>
+
+        <div style="margin-top:12px;font-size:13px">
+          <p class="muted">Email</p>
+          <p>dercineodossantos@gmail.com</p>
+          <p class="muted" style="margin-top:8px">LinkedIn</p>
+          <p><a href="https://www.linkedin.com/in/dercineo-anselmo-345868241" target="_blank">linkedin.com/in/dercineo-anselmo</a></p>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <p>Built with care • © <span id="year"></span> Dercineo Anselmo — Maputo</p>
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal" role="dialog" aria-hidden="true">
+    <div class="modal-card card">
+      <button id="closeModal" class="btn" style="float:right">Close</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const projects = document.querySelectorAll('.project');
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modalContent');
+
+    projects.forEach(p => p.addEventListener('click', ()=>{
+      const data = JSON.parse(p.getAttribute('data-project'));
+      modalContent.innerHTML = `
+        <h2>${data.title}</h2>
+        <img src="${data.img}" alt="${data.title}" style="border-radius:8px;margin-top:10px">
+        <p class="muted" style="margin-top:10px">${data.desc}</p>
+      `;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    }))
+    document.getElementById('closeModal').addEventListener('click', ()=>{ modal.classList.remove('open'); })
+    modal.addEventListener('click', e=>{ if(e.target===modal) modal.classList.remove('open'); })
+
+    document.getElementById('sendBtn').addEventListener('click', ()=>{
+      const name=document.getElementById('name').value.trim();
+      const email=document.getElementById('email').value.trim();
+      const message=document.getElementById('message').value.trim();
+      if(!name||!email||!message){ alert('Please fill all fields.'); return }
+      alert('Thanks, '+name+'! This demo does not send emails. Contact via: dercineodossantos@gmail.com');
+    })
+
+    document.getElementById('downloadCv').addEventListener('click', (e)=>{
+      e.preventDefault();
+      alert('Place your CV file in this folder and update the link to enable download.');
+    })
+
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape') modal.classList.remove('open') })
+  </script>
+</body>
+</html>
